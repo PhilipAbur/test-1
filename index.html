@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philip Abur - Home</title>
+    <style>
+        /* Global Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        :root {
+            --primary: #111111;
+            --accent: #0ee3ff;
+            --bg-light: #fafafa;
+            --card-bg: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-muted: #666666;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navigation Header */
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #ffffff;
+            border-bottom: 1px solid #f0f0f0;
+            position: relative;
+            z-index: 10;
+        }
+        .site-title {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            transition: color 0.3s ease;
+        }
+        .site-title:hover {
+            color: var(--accent);
+        }
+        .site-subtitle {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+        }
+
+        /* Hero Container */
+        .hero-wrapper {
+            background: #000000;
+            overflow: hidden;
+        }
+        .hero-section {
+            position: relative;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                              url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhh-jw9JGGoFGZbV81S7fIseTNREnfoat7HLWdHnFauNmUlhvAkzUMOsGLp4Vd6Wy6guYg0HRRAav2CewaYi5knbir87lUkDPmXkqoAhCqhyphenhyphen5TM1LoTGkDPdO0-PIDmcUDge5WdlPLmbrqrncBNyN1GFLK3hkLf664pkCbQDMP1xX9hlXLt7DhXr8ZNTuiw/s1600/IMG_6923.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            text-align: center;
+            padding: 120px 20px;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-tagline {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            color: #dcdcdc;
+            display: inline-block;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-description {
+            font-size: 1.15rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #f0f0f0;
+            font-weight: 300;
+        }
+
+        /* Content Sections */
+        .main-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+        .section-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* --- 1. TRAVEL DESTINATION GRID --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 70px;
+        }
+        .card {
+            position: relative; 
+            background: #000;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            height: 380px;
+        }
+        .card-image-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        .card-image-wrapper::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.4) 60%, rgba(0,0,0,0.1) 100%);
+            z-index: 1;
+        }
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            z-index: 2;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+        .card-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            margin-bottom: 6px;
+            display: block;
+        }
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .card-text {
+            font-size: 0.88rem;
+            color: #e5e5e5;
+            line-height: 1.4;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+        .card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        /* --- 2. CLEAN REMITTANCE LIST & LIVE RATE LINK --- */
+        .finance-section {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-bottom: 70px;
+            border: 1px solid #f0f0f0;
+        }
+        .finance-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+            align-items: center;
+        }
+        .rate-summary-box {
+            background: var(--primary);
+            color: #fff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .rate-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        .btn-live-tracker {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(14, 227, 255, 0.2);
+        }
+        .btn-live-tracker:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(14, 227, 255, 0.4);
+        }
+        .remit-app-list {
+            list-style: none;
+        }
+        .remit-app-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .remit-app-item:last-child {
+            border-bottom: none;
+        }
+        .app-info-block {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .app-icon-placeholder {
+            width: 40px;
+            height: 40px;
+            background: #f0f3f6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .app-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text-dark);
+        }
+        .app-feature {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .app-badge {
+            background: #f0f3f6;
+            color: var(--text-dark);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- 3. CREATIVE STUDIO SNAPSHOT PORTAL --- */
+        .agency-section {
+            margin-bottom: 70px;
+        }
+        .studio-snapshot-card {
+            background: #0a0a0a;
+            border: 1px solid #222;
+            border-radius: 20px;
+            padding: 40px;
+            color: #ffffff;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .studio-snapshot-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(14, 227, 255, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: 1;
+            pointer-events: none;
+        }
+        .snapshot-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid #222;
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .snapshot-brand h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #fff;
+        }
+        .snapshot-brand p {
+            font-size: 0.85rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+        .live-badge {
+            background: rgba(14, 227, 255, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(14, 227, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .live-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent);
+        }
+        .snapshot-body-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+            position: relative;
+            z-index: 2;
+        }
+        .mock-panel {
+            background: #121212;
+            border: 1px solid #1c1c1c;
+            padding: 20px;
+            border-radius: 12px;
+            transition: border-color 0.3s;
+        }
+        .mock-panel:hover {
+            border-color: #333;
+        }
+        .mock-panel h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mock-panel p {
+            font-size: 0.82rem;
+            color: #999;
+            line-height: 1.5;
+        }
+        .snapshot-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        .snapshot-footer-text {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .agency-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            color: #000000;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,255,255,0.1);
+        }
+        .agency-link-btn:hover {
+            background: var(--accent);
+            color: #000;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(14, 227, 255, 0.3);
+        }
+
+        /* Philosophy Callout Banner */
+        .philosophy-banner {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 50px 40px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .philosophy-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #888;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .philosophy-text {
+            font-size: 1.35rem;
+            font-weight: 400;
+            max-width: 850px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* --- 4. SITE FOOTER --- */
+        .site-footer {
+            background: var(--primary);
+            color: #ffffff;
+            padding: 40px 20px;
+            border-top: 1px solid #222;
+            margin-top: auto;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-copyright {
+            font-size: 0.9rem;
+            color: #888;
+        }
+        .footer-social-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .footer-social-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #aaa;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .footer-social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- RESPONSIVE ADAPTATIONS --- */
+        @media (max-width: 992px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .finance-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        @media (max-width: 768px) {
+            .site-header {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            .hero-title {
+                font-size: 2.3rem;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            .snapshot-body-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .snapshot-footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .studio-snapshot-card {
+                padding: 25px;
+            }
+            .footer-container {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            .footer-social-links {
+                justify-content: center;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-title"><a href="#">PHILIP ABUR.</a></div>
+        <div class="site-subtitle">Visual Logs & Tools</div>
+    </header>
+
+    <div class="hero-wrapper">
+        <section class="hero-section" id="heroBanner">
+            <div class="hero-content">
+                <div class="hero-tagline">The Digital Hub</div>
+                <h1 class="hero-title">Honoring The Beauty of Movement</h1>
+                <p class="hero-description">
+                    Documenting cinematic travel landscapes, structural remittance trackers, and tailored media optimization blueprints.
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <main class="main-container">
+        
+        <section class="travel-section">
+            <h2 class="section-title">Travel Vlogs & Stories</h2>
+            <p class="section-desc">Explore visual chronicles from cross-country road trips, hiking trails, and local excursions.</p>
+            
+            <div class="grid-container">
+                <a href="http://www.philipabur.com/p/grand-teton.html" class="card">
+                    <div class="card-image-wrapper">
+                        <img class="card-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgjGsHLhNFkpYB0I3cabJRSBLQBaOgqw02x2SL-SXWyquO8pBnbXULL4GbfRUxO2ek8C_7kaS0ZjQtkT-Q58sESRcIxbKrrntl6OEJfgVak9rgojtGdecabCzJ1O-X8ET0aJ_03kGb25JBvRwEqH1PaQb9LzeH6uUiabGYi5PrVKWuCNUmVBzdJm22k3E6/s1600/grand%20teton%206.jpg" alt="Grand Teton Peaks">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Expedition</span>
+                        <h3 class="card-title">Grand Teton Peaks</h3>
+                        <p class="card-text">Capturing vertical horizons, deep alpine structures, and majestic glacial trails.</p>
+                    </div>
+                </a>
+
+                <a href="http://www.philipabur.com/p/yellowstone.html" class="card">
+                    <div class="card-image-wrapper">
+                        <img class="card-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgqw-OSrdSPpk_AgpqOBlxpinzVXfbJt5cYkkF3KPKskAkteqmlce0KzsYxYpZWUixvdOU3nWlq63Nngo9LofpCWWPxJgKXF5F9wqwv_HHQYOXz7ilDouxdBbvbSI_o23TayLoqkNT_6vO_BA-vUDmjyp2S9vPFIYlE_wu2d8LO6HkeM8tAdlZd2BjAI61I/s1600/DSC05171.JPG" alt="Yellowstone Wilds">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Atmosphere</span>
+                        <h3 class="card-title">Yellowstone Wilds</h3>
+                        <p class="card-text">Documenting unpredictable geothermal pool gradients and wildlife boundaries.</p>
+                    </div>
+                </a>
+
+                <a href="http://www.philipabur.com/2026/05/final-memorial.html" class="card">
+                    <div class="card-image-wrapper">
+                        <img class="card-image" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhs8d50uOp1f-uOmrHYBDtZSYRcPU0dEud-zAD1QC3EGdwoDpCPYi-Upbwl1WfqQ2E8YwXhBuUUaEW1a-g6Mn79aIQHbctPMNBvpNY5RiNXtH30YVcf5vTPP-bsa6cPjUcK4d8I3XlaWYV2ZG2jov4bQyeVzmOOjvZ-6jf10LAqC_ExPrC7dv7vImYA4ZM/s1600/IMG_2241.jpeg" alt="Connecticut Getaway">
+                    </div>
+                    <div class="card-content">
+                        <span class="card-tag">Family Travel</span>
+                        <h3 class="card-title">Connecticut Escape</h3>
+                        <p class="card-text">Climbing the peaks of Castle Craig and trekking down the paths of Wadsworth Falls.</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <section class="finance-section">
+            <h2 class="section-title">Remittance Channels</h2>
+            <p class="section-desc">Trusted platforms for tracking conversion power and optimizing money transfers to the Philippines.</p>
+            
+            <div class="finance-grid">
+                <div class="rate-summary-box">
+                    <div class="rate-label">Live Exchange Tracking</div>
+                    <a href="http://www.philipabur.com/2026/06/baryo-bantay-daily-usd-to-php-rate.html" class="btn-live-tracker" target="_blank">
+                        View Rates on Baryo Bantay ↗
+                    </a>
+                </div>
+                
+                <div>
+                    <ul class="remit-app-list">
+                        <li class="remit-app-item">
+                            <div class="app-info-block">
+                                <div class="app-icon-placeholder">💵</div>
+                                <div>
+                                    <div class="app-name">Remitly</div>
+                                    <div class="app-feature">Popular option with fast delivery variations</div>
+                                </div>
+                            </div>
+                            <span class="app-badge">Transfer App</span>
+                        </li>
+                        <li class="remit-app-item">
+                            <div class="app-info-block">
+                                <div class="app-icon-placeholder">🌐</div>
+                                <div>
+                                    <div class="app-name">Wise</div>
+                                    <div class="app-feature">Known for mid-market rate structures</div>
+                                </div>
+                            </div>
+                            <span class="app-badge">Transfer App</span>
+                        </li>
+                        <li class="remit-app-item">
+                            <div class="app-info-block">
+                                <div class="app-icon-placeholder">🏦</div>
+                                <div>
+                                    <div class="app-name">Western Union</div>
+                                    <div class="app-feature">Widespread agent network locations</div>
+                                </div>
+                            </div>
+                            <span class="app-badge">Transfer App</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="agency-section">
+            <h2 class="section-title">Creative Studio Portfolio</h2>
+            <p class="section-desc">My primary home for high-performance responsive web infrastructure and visual layouts.</p>
+            
+            <div class="studio-snapshot-card">
+                <div class="snapshot-header">
+                    <div class="snapshot-brand">
+                        <h3>PHILIP ABUR WV</h3>
+                        <p>One-Person Digital Agency</p>
+                    </div>
+                    <div class="live-badge">Studio Portfolio Platform</div>
+                </div>
+                
+                <div class="snapshot-body-grid">
+                    <div class="mock-panel">
+                        <h4>💻 Web Design</h4>
+                        <p>Tailored UI/UX structural architecture engineered for clean responsiveness and high user interaction conversion.</p>
+                    </div>
+                    <div class="mock-panel">
+                        <h4>🎬 Video Production</h4>
+                        <p>Precision cinematic framing, sound design blueprints, and short-form engagement timelines built to retain viewers.</p>
+                    </div>
+                    <div class="mock-panel">
+                        <h4>🎯 Paid Social Ads</h4>
+                        <p>Targeted marketing distribution across Facebook, Instagram, and TikTok, scaling traffic and brand outreach structure.</p>
+                    </div>
+                </div>
+                
+                <div class="snapshot-footer">
+                    <div class="snapshot-footer-text">
+                        Domain: www.philipaburwv.com • Secure Independent Access
+                    </div>
+                    <a href="https://www.philipaburwv.com" class="agency-link-btn" target="_blank">
+                        Launch External Studio Layout ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="philosophy-banner">
+            <span class="philosophy-label">The Strategy</span>
+            <blockquote class="philosophy-text">
+                "A unified landing space engineered to seamlessly stitch together visual storytelling media, live interactive functional tools, and structured brand architecture layouts."
+            </blockquote>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-copyright">
+                &copy; 2026 Philip Abur. All rights reserved.
+            </div>
+            <ul class="footer-social-links">
+                <li><a href="https://www.youtube.com/@PhilipAburChannel" target="_blank" rel="noopener">YouTube</a></li>
+                <li><a href="https://www.facebook.com/PhilipAburChannel/" target="_blank" rel="noopener">Instagram</a></li>
+                <li><a href="https://www.instagram.com/pilihp819/?hl=en" target="_blank" rel="noopener">Facebook</a></li>
+            </ul>
+        </div>
+    </footer>
+
+</body>
+</html>
+   
+    
+   
+ 
+
+
+
+
+
+
+
